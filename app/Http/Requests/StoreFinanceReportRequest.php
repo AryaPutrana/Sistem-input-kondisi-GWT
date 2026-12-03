@@ -25,7 +25,11 @@ class StoreFinanceReportRequest extends FormRequest
     {
         return [
             'tanggal' => ['required', 'date', 'before_or_equal:today'],
-            'location_id' => ['required', 'integer', 'exists:finance_locations,id'],
+            'location_id' => [
+                'required',
+                'integer',
+                Rule::exists('finance_locations', 'id')->where('status', 'aktif'),
+            ],
             'kondisi' => ['required', Rule::in(array_keys(FinanceReport::KONDISI))],
             'keterangan' => ['required', 'string'],
             'foto' => ['required', 'image', 'mimes:jpeg,jpg,png', 'max:5120'],
